@@ -432,6 +432,13 @@ class TestHTTPUtility:
         assert http.parse_cookie(val)["foo"] == "?foo"
         assert http.parse_cookie(r'foo="foo\054bar"')["foo"] == "foo,bar"
 
+    def test_cookie_control_chars_escaped(self):
+        for code in range(0x20):
+            ch = chr(code)
+            val = http.dump_cookie("foo", ch, path=None)
+            assert val == f'foo="\\{code:03o}"'
+            assert http.parse_cookie(val)["foo"] == ch
+
     def test_parse_set_cookie_directive(self):
         val = 'foo="?foo"; version="0.1";'
         assert http.parse_cookie(val).to_dict() == {"foo": "?foo", "version": "0.1"}

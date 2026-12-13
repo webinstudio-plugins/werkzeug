@@ -303,6 +303,7 @@ Version 3.2.0
     previously only on ``TestResponse``. :pr:`3341`
 -   The test client always writes form data to ``BytesIO`` instead of a
     temporary file.
+-   ``dump_cookie`` escapes ASCII control bytes ``0x1a``–``0x1f``. :issue:`3360`
 
 
 Version 3.1.9
